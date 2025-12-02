@@ -1,0 +1,166 @@
+/* --- 1. CÀI ĐẶT CHUNG --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #333; font-size: 14px; line-height: 1.5; }
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+a:hover { color: #0056b3; }
+img { max-width: 100%; display: block; object-fit: cover; }
+ul { list-style: none; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+
+/* --- 2. HEADER --- */
+.top-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
+.logo img { height: 50px; }
+.hot-tags { font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hot-tags a { background: #f0f0f0; padding: 4px 10px; border-radius: 15px; color: #555; font-weight: 500; font-size: 12px; }
+
+/* Thanh Menu Xanh */
+.main-nav { background: #005ba6; color: white; position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid #6c3db5; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; position: relative; }
+
+/* Menu Chính */
+.menu { display: flex; }
+.menu li { position: relative; }
+.menu li a { display: block; padding: 12px 15px; color: white; font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.menu li:hover { background: #004480; }
+
+/* Nút Mũi Tên (Mặc định ẩn trên PC) */
+.submenu-toggle {
+    display: none; position: absolute; top: 0; right: 0;
+    width: 45px; height: 100%; text-align: center; line-height: 45px;
+    cursor: pointer; border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Mega Menu (Menu con) - Mặc định trên PC nền trắng chữ đen */
+.mega-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: white; width: 600px; padding: 20px;
+    border-top: 2px solid #005ba6; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    column-count: 3; column-gap: 20px; z-index: 1001;
+}
+.mega-menu a { color: #333 !important; font-weight: normal !important; padding: 5px 0 !important; text-transform: none !important; border-bottom: 1px dotted #eee; }
+
+/* Các nút Mobile (Ẩn trên PC) */
+.mobile-toggle, .mobile-home-btn { display: none; color: white; cursor: pointer; }
+.mobile-toggle { font-size: 24px; padding: 10px; }
+.mobile-home-btn { font-size: 22px; margin-left: 15px; }
+
+/* Form tìm kiếm Header */
+.nav-right .search-form { display: flex; align-items: center; margin-right: 15px; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 2px; }
+.nav-right input { background: transparent; border: none; outline: none; color: white; padding: 0 5px; width: 150px; font-size: 13px; }
+.nav-right input::placeholder { color: rgba(255, 255, 255, 0.7); font-style: italic; }
+.nav-right button { background: transparent; border: none; color: white; cursor: pointer; }
+
+/* --- 3. HERO & CONTENT --- */
+.hero-section { display: grid; grid-template-columns: 20% 50% 26%; gap: 2%; margin-top: 25px; padding-bottom: 25px; border-bottom: 1px solid #eee; }
+.text-news-item { margin-bottom: 15px; border-bottom: 1px dotted #ddd; padding-bottom: 10px; }
+.text-news-item h3 { font-size: 14px; font-weight: 600; line-height: 1.4; margin-top: 5px; }
+.big-story .content { background: #f9f9f9; padding: 15px; }
+.big-story h1 { font-size: 22px; font-weight: bold; margin: 10px 0; }
+.big-story .sapo { color: #555; font-size: 14px; }
+.small-news-item { display: flex; gap: 10px; margin-bottom: 15px; }
+.small-news-item .thumb { width: 90px; flex-shrink: 0; }
+.cat-link { color: #0088ff; font-weight: bold; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; display: inline-block; }
+
+/* Main Body */
+.main-layout { display: flex; gap: 30px; margin-top: 30px; }
+.content-stream { flex: 3; }
+.sidebar { flex: 1; }
+.stream-item { display: flex; gap: 20px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+.stream-item .thumb { width: 240px; flex-shrink: 0; }
+.stream-item h3 { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+.stream-item .meta { font-size: 12px; color: #999; margin-bottom: 10px; }
+.stream-item .cat { color: #005ba6; font-weight: bold; margin-right: 10px; }
+
+/* Load More & Spinner */
+.load-more-wrap { text-align: center; margin-bottom: 50px; }
+#btn-load-more { background: #fff; border: 1px solid #005ba6; color: #005ba6; padding: 10px 40px; font-weight: bold; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+#btn-load-more:hover { background: #005ba6; color: white; }
+.spinner { border: 3px solid #f3f3f3; border-top: 3px solid #005ba6; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+.hidden { display: none; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Footer */
+footer { background-color: #005ba6; color: #fff; margin-top: 30px; border-top: 3px solid #004e8f; padding-bottom: 20px; }
+.footer-body { padding: 30px 0; }
+.footer-grid { display: flex; gap: 40px; }
+.footer-col-left { flex: 1.2; display: flex; gap: 30px; border-right: 1px solid rgba(255,255,255,0.2); padding-right: 30px; }
+.footer-col-right { flex: 1; padding-left: 0px; }
+.logo-text { font-size: 24px; font-weight: 900; text-transform: uppercase; margin: 0; }
+
+/* RESPONSIVE (CHỈNH SỬA VỊ TRÍ HEADER) */
+
+/* --- 1. MÁY TÍNH (Màn hình > 1024px) --- */
+@media (min-width: 1025px) {
+    .mobile-toggle, .mobile-home-btn, .submenu-toggle { display: none !important; }
+    /* PC: Hover vào là hiện menu con */
+    .has-mega:hover .mega-menu { display: block; }
+}
+
+/* --- 2. TABLET & MOBILE (Màn hình <= 1024px) --- */
+@media (max-width: 1024px) {
+    /* Thiết lập lại thanh điều hướng */
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* Căn tất cả sang trái trước */
+    }
+
+    /* Đẩy ô tìm kiếm sang sát bên phải */
+    .nav-right {
+        margin-left: auto; 
+    }
+
+    /* Ẩn bớt các tag menu thừa, chỉnh lại header */
+    .top-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .hot-tags { display: none; }
+    .hero-section { grid-template-columns: 100%; display: block; } /* Content 1 cột */
+    .hero-col-left, .sidebar { display: none; } /* Ẩn cột phụ */
+    .content-stream { flex: 100%; }
+    .footer-col-left { border: none; }
+    .hero-col-right { margin-top: 20px; }
+
+    /* HIỆN CÁC NÚT ĐIỀU HƯỚNG */
+    .mobile-home-btn { 
+        display: block; 
+        font-size: 22px; 
+        margin-right: 15px;
+        margin-left: 0; 
+    }
+    
+    .mobile-toggle { 
+        display: block; 
+        font-size: 24px; 
+        padding: 0;
+    }
+
+    /* MENU CHÍNH (Ẩn đi, chờ bấm nút) */
+    .menu {
+        display: none; flex-direction: column;
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: #005ba6; box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    .menu.active { display: flex; }
+    .menu li { border-top: 1px solid rgba(255,255,255,0.1); }
+    .menu li a { padding: 15px; }
+
+    /* LOGIC MENU CON */
+    .submenu-toggle { display: block; }
+    .mega-menu {
+        position: static; width: 100%; box-shadow: none; border: none; 
+        padding-left: 0; column-count: 1; 
+        background: #004e8f;
+    }
+    .mega-menu a {
+        color: #ffffff !important; text-transform: none !important;
+        font-weight: normal; border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-left: 20px !important;
+    }
+    .has-mega.open .mega-menu { display: block !important; }
+    .has-mega.open .submenu-toggle i { transform: rotate(180deg); transition: 0.3s; }
+
+    .footer-grid, .footer-col-left { flex-direction: column; border: none; padding-right: 0; }
+    
+    @media (max-width: 400px) {
+        .nav-right input { width: 100px; }
+    }
+}
